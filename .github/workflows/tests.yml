@@ -18,5 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/go.mod
+      - name: Test the setup tool
+        run: just test-devsetup
       - name: Run contract tests
         run: just test

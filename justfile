@@ -1,5 +1,14 @@
 # Tareas de desarrollo de CamperitOs. Requiere `just` (sudo dnf install just).
 
+# Deja tu máquina lista para desarrollar (detecta tu distro e instala lo que falte). Opciones: --dry-run, --yes.
+# Requiere Go (https://go.dev/dl o el paquete `golang` de tu distro). Para agregar tu distro: tools/internal/adapters/README.md
+setup *args:
+    cd tools && go run ./cmd/devsetup {{args}}
+
+# Pruebas del propio `just setup` (rápidas, sin tocar tu sistema).
+test-devsetup:
+    cd tools && go vet ./... && go test ./...
+
 # Abre un Hyprland anidado (dentro de tu sesión actual) con la config del repo.
 # Los cambios en config/ se recargan solos al guardar.
 # Usa la tecla principal real (SUPER = Cmd en teclado de Mac). Si tu escritorio anfitrión se la
