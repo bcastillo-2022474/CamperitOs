@@ -55,7 +55,12 @@ case "$mode" in
       echo "No tienes Hyprland instalado. Instálalo (ver docs), o usa \`just dev --container\` (solo requiere podman)." >&2
       exit 1
     }
-    run env CAMPERITOS_MOD="$mod" CAMPERITOS_SCALE="$scale" CAMPERITOS_CONFIG="$ROOT/config" Hyprland -c "$ROOT/config/hypr/hyprland.lua"
+    # XDG_CURRENT_DESKTOP: sin esto Hyprland avisa que tu escritorio anfitrión (p. ej. GNOME) lo maneja.
+    # start-hyprland es el arranque soportado (con su watchdog); sin él Hyprland muestra otro aviso.
+    launcher=Hyprland; args=(-c "$ROOT/config/hypr/hyprland.lua")
+    if command -v start-hyprland >/dev/null; then launcher=start-hyprland; args=(-- "${args[@]}"); fi
+    run env XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=Hyprland \
+      CAMPERITOS_MOD="$mod" CAMPERITOS_SCALE="$scale" CAMPERITOS_CONFIG="$ROOT/config" "$launcher" "${args[@]}"
     ;;
   container)
     command -v podman >/dev/null || { echo "Falta podman. Corre \`just setup\`." >&2; exit 1; }
@@ -74,6 +79,7 @@ case "$mode" in
       --tmpfs "/tmp/home:mode=1777" \
       -e HOME=/tmp/home -e XDG_RUNTIME_DIR=/run/user/host -e WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
       -e CAMPERITOS_MOD="$mod" -e CAMPERITOS_SCALE="$scale" -e CAMPERITOS_CONFIG=/src/config \
-      camperitos-test Hyprland -c /src/config/hypr/hyprland.lua
+      -e XDG_CURRENT_DESKTOP=Hyprland -e XDG_SESSION_DESKTOP=Hyprland \
+      camperitos-test start-hyprland -- -c /src/config/hypr/hyprland.lua
     ;;
 esac
