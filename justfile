@@ -9,16 +9,10 @@ setup *args:
 test-devsetup:
     cd tools && go vet ./... && go test ./...
 
-# Abre un Hyprland anidado (dentro de tu sesión actual) con la config del repo.
-# Los cambios en config/ se recargan solos al guardar.
-# Usa la tecla principal real (SUPER = Cmd en teclado de Mac). Si tu escritorio anfitrión se la
-# queda (p. ej. la tecla Windows en WSL), prueba `just dev ALT`.
-dev mod="SUPER":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    command -v Hyprland >/dev/null || { echo "Falta Hyprland. Ver docs de desarrollo."; exit 1; }
-    echo "Hyprland anidado: tecla principal = {{mod}}. {{mod}}+Shift+E para salir."
-    CAMPERITOS_MOD={{mod}} exec Hyprland -c "{{justfile_directory()}}/config/hypr/hyprland.lua"
+# Abre un Hyprland anidado con la config del repo (se recarga al guardar).
+# Usa tu Hyprland instalado. Flags: --container (corre en un contenedor, solo requiere podman) | --mod ALT.
+dev *args:
+    tools/dev.sh {{args}}
 
 # Construye la imagen de pruebas (los paquetes quedan en caché; solo se rehace si cambia setup/).
 test-image:

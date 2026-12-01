@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Abre un Hyprland anidado (una ventana dentro de tu sesión actual) con la config del repo.
+# Los cambios en config/ se recargan solos al guardar.
+#
+#   just dev                 usa tu Hyprland instalado (lo recomendado: el más rápido y el más real)
+#   just dev --container     usa el contenedor: mismas versiones en cualquier distro, solo requiere podman
+#   just dev --mod ALT       tecla principal (por defecto SUPER = Cmd en teclado de Mac)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mode=native
+mod=SUPER
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --container) mode=container ;;
+    --mod) mod="${2:?--mod necesita un valor (p. ej. ALT)}"; shift ;;
+    -h|--help) sed -n '2,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Opción desconocida: $1 (usa --help)" >&2; exit 2 ;;
+  esac
+  shift
+done
+
+if [[ -z "${WAYLAND_DISPLAY:-}" ]]; then
+  echo "No hay sesión Wayland (WAYLAND_DISPLAY vacío): la ventana anidada necesita una." >&2
+  exit 1
+fi
+
+echo "Hyprland anidado ($mode): tecla principal = $mod. $mod+Shift+E para salir."
+
+case "$mode" in
+  native)
+    command -v Hyprland >/dev/null || {
+      echo "No tienes Hyprland instalado. Instálalo (ver docs), o usa \`just dev --container\` (solo requiere podman)." >&2
+      exit 1
+    }
+    CAMPERITOS_MOD="$mod" exec Hyprland -c "$ROOT/config/hypr/hyprland.lua"
+    ;;
+  container)
+    command -v podman >/dev/null || { echo "Falta podman. Corre \`just setup\`." >&2; exit 1; }
+    podman image exists camperitos-test || (cd "$ROOT" && just test-image)
+    runtime="${XDG_RUNTIME_DIR:?}"
+    # Directorio de runtime propio (tuyo, modo 700) para Hyprland dentro del contenedor; se borra al salir.
+    rt="$(mktemp -d)"; trap 'rm -rf "$rt"' EXIT
+    # --userns=keep-id: dentro del contenedor eres tú (mismo uid), así puedes usar el socket de Wayland.
+    # label=disable: SELinux no deja a un contenedor usar sockets del anfitrión.
+    # /dev/dri: la GPU. El repo se monta de solo lectura: lo que editas aquí se recarga allá.
+    podman run --rm \
+      --userns=keep-id --security-opt label=disable --device /dev/dri \
+      -v "$rt:/run/user/host" \
+      -v "$runtime/$WAYLAND_DISPLAY:/run/user/host/$WAYLAND_DISPLAY" \
+      -v "$ROOT:/src:ro" \
+      --tmpfs "/tmp/home:mode=1777" \
+      -e HOME=/tmp/home -e XDG_RUNTIME_DIR=/run/user/host -e WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
+      -e CAMPERITOS_MOD="$mod" \
+      camperitos-test Hyprland -c /src/config/hypr/hyprland.lua
+    ;;
+esac
