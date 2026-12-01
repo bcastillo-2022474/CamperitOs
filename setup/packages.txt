@@ -1,0 +1,26 @@
+# Un paquete por línea. Cada uno debería tener una razón de estar aquí.
+
+# Escritorio (Hyprland)
+hyprland
+hyprlock
+hypridle
+xdg-desktop-portal-hyprland
+waybar
+fuzzel
+mako
+swaybg
+kitty
+
+# Utilidades básicas
+brightnessctl
+playerctl
+pavucontrol
+grim
+slurp
+wl-clipboard
+
+# Desarrollo
+git
+neovim
+podman
+fish

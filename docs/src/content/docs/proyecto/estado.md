@@ -9,6 +9,7 @@ CamperitOs es un proyecto de aprendizaje: una distro opinionada, basada en Fedor
 | --- | --- |
 | Base | Fedora |
 | Licencia del código | MIT |
-| Escritorio, herramientas, instalador, arquitecturas y nombre definitivo | Sin definir |
+| Escritorio | Hyprland (compositor Wayland) |
+| Herramientas, instalador, arquitecturas y nombre definitivo | Sin definir |
 
 Cada decisión se agregará a esta tabla cuando se tome.

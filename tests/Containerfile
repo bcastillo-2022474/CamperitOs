@@ -1,0 +1,5 @@
+# Imagen de pruebas: Fedora + los paquetes de CamperitOs ya instalados.
+# La instalación (lenta) queda en caché y solo se rehace si cambia setup/.
+FROM registry.fedoraproject.org/fedora:43
+COPY setup/ /camperitos/setup/
+RUN /camperitos/setup/packages.sh
