@@ -48,8 +48,15 @@ Todo lo que agreguemos más allá de los paquetes estándar de Fedora debe regis
 
 | Componente | Versión | Origen | Licencia (SPDX) | Uso en el proyecto |
 |---|---|---|---|---|
-| _ejemplo: fuente X_ | _1.0_ | _https://..._ | _OFL-1.1_ | _fuente por defecto del terminal_ |
-| | | | | |
+| Inter (`rsms-inter-fonts`) | 4.1 | Repositorios de Fedora | OFL-1.1 | Texto de la barra, el lanzador y las notificaciones |
+| Nunito (`vernnobile-nunito-fonts`) | 3.504 | Repositorios de Fedora | OFL-1.1 | Acentos de la barra (reemplaza a Quicksand, que Fedora no empaqueta) |
+| JetBrains Mono (`jetbrains-mono-fonts`) | 2.304 | Repositorios de Fedora | OFL-1.1 | Terminal |
+| Font Awesome 6 Free, fuentes (`fontawesome-6-free-fonts`) | 6.7.2 | Repositorios de Fedora | OFL-1.1-RFN | Iconos de la barra |
+| Hyprland y su ecosistema (`hyprland`, `hyprlock`, `hypridle`, `xdg-desktop-portal-hyprland`...) | 0.57.2 | **COPR de terceros** [`nikromen/hyprland`](https://copr.fedorainfracloud.org/coprs/nikromen/hyprland/) ([fuente del empaquetado](https://github.com/nikromen/hyprland-rpm)); no está en los repositorios oficiales de Fedora | BSD-3-Clause (Hyprland) | Compositor del escritorio. Su código fuente se obtiene de los SRPM del COPR |
+| Waybar, Fuzzel, Mako, Kitty, swaybg | Ver Fedora | Repositorios de Fedora | MIT (Waybar con BSL-1.0 e ISC; Kitty GPL-3.0-only y otras) | Barra, lanzador, notificaciones, terminal y fondo |
+| Marca de Camperitos (`config/hypr/wallpaper.svg`) | n/a | Propia, derivada de `docs/src/assets/camperitos-mark.svg` | CC BY-SA 4.0 (el logo no se otorga bajo esa licencia; ver `README.md`) | Fondo de pantalla |
+
+> Las licencias de los paquetes de Fedora son las que cada RPM declara (`rpm -qi <paquete>`), verificadas el 1 de diciembre de 2026. El COPR de Hyprland lo mantiene una persona fuera de Fedora: ver [Decisiones](https://bcastillo-2022474.github.io/CamperitOs/proyecto/decisiones/).
 
 ## 6. Proceso para añadir un componente
 
