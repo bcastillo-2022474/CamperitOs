@@ -22,6 +22,19 @@ screenshot *args:
 wallpaper:
     magick -background none -density 192 config/hypr/wallpaper.svg -resize 3840x2160 -strip config/hypr/wallpaper.png
 
+# Construye la imagen bootc de CamperitOs (image/Containerfile). Sin root. La primera vez tarda ~3 min; luego, caché.
+image:
+    podman build -q -t localhost/camperitos -f image/Containerfile .
+
+# Arranca la imagen como VM (KVM nativo, sin emulación) y abre una sesión SSH dentro. Requiere `bcvk`, `virtiofsd` y
+# `unzboot` en tu sistema (en Fedora: sudo dnf install bcvk virtiofsd unzboot). Al salir, la VM desaparece.
+vm: image
+    bcvk ephemeral run-ssh localhost/camperitos
+
+# Contratos de la imagen arrancada: la construye, la arranca en una VM y verifica lo que prometemos (~30 s).
+test-vm: image
+    bcvk ephemeral run-ssh localhost/camperitos -- "$(cat tests/vm-contract.sh)"
+
 # Construye la imagen de pruebas (los paquetes quedan en caché; solo se rehace si cambia setup/).
 test-image:
     podman build -q -t camperitos-test -f tests/Containerfile .

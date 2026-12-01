@@ -1,0 +1,19 @@
+# Imagen de CamperitOs (bootc). Base multi-arquitectura: funciona en x86_64 y aarch64.
+#   podman build -t localhost/camperitos -f image/Containerfile .
+FROM quay.io/fedora/fedora-bootc:43
+
+# Capa 2: los mismos paquetes (y el mismo COPR) que usa `just test`; una sola fuente de verdad.
+COPY setup/ /tmp/setup/
+# Capa 3: lo mínimo que necesita una sesión de escritorio usable (login, audio, red, permisos).
+COPY image/session-packages.txt /tmp/session-packages.txt
+RUN /tmp/setup/packages.sh \
+ && grep -vE '^\s*(#|$)' /tmp/session-packages.txt | xargs dnf -y install --setopt=install_weak_deps=False \
+ && dnf clean all && rm -rf /tmp/setup /tmp/session-packages.txt
+
+# Capa 1: la configuración. En /etc/skel, cada usuario nuevo la recibe en su ~/.config.
+COPY config/ /etc/skel/.config/
+
+# Arranque gráfico con SDDM; Hyprland provee la sesión (/usr/share/wayland-sessions/hyprland.desktop).
+RUN systemctl enable sddm.service && systemctl set-default graphical.target
+
+RUN bootc container lint

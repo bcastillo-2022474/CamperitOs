@@ -1,0 +1,8 @@
+# Lo que una sesión necesita además del escritorio de setup/packages.txt. Un paquete por línea.
+sddm
+pipewire
+wireplumber
+pipewire-pulseaudio
+NetworkManager
+bluez
+polkit
