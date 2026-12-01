@@ -11,6 +11,13 @@ mako
 swaybg
 kitty
 
+# Tipografías: Inter (texto), Nunito (acentos; reemplaza a Quicksand del sitio, que Fedora no empaqueta),
+# JetBrains Mono (terminal) y Font Awesome (iconos de la barra)
+rsms-inter-fonts
+vernnobile-nunito-fonts
+jetbrains-mono-fonts
+fontawesome-6-free-fonts
+
 # Utilidades básicas
 brightnessctl
 playerctl

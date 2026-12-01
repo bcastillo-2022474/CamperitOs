@@ -1,0 +1,43 @@
+/* Paleta CamperitOs (la misma del sitio): ink #17130f, cream #f3ecdd, achiote #ee5a24. */
+* {
+  font-family: "Inter", "Font Awesome 6 Free", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(23, 19, 15, 0.92);
+  color: #f3ecdd;
+  border-bottom: 2px solid #ee5a24;
+}
+
+#workspaces button {
+  padding: 0 10px;
+  color: #a39a88;
+  background: transparent;
+}
+#workspaces button:hover {
+  background: #2e261e;
+  color: #f3ecdd;
+}
+#workspaces button.active {
+  color: #17130f;
+  background: #ee5a24;
+  font-family: "Nunito", "Inter", sans-serif;
+  font-weight: 800;
+}
+
+#clock, #pulseaudio, #network, #battery, #tray {
+  padding: 0 12px;
+  color: #f3ecdd;
+}
+#clock {
+  font-family: "Nunito", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+#battery.warning { color: #f0b429; }
+#battery.critical { color: #ee5a24; }
+#network.disconnected { color: #a39a88; }

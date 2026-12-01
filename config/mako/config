@@ -1,0 +1,18 @@
+# Notificaciones de CamperitOs. Paleta: ink #17130f, cream #f3ecdd, achiote #ee5a24.
+font=Inter 11
+background-color=#17130f
+text-color=#f3ecdd
+border-color=#ee5a24
+border-size=2
+border-radius=10
+padding=12
+margin=10
+width=360
+default-timeout=6000
+
+[urgency=low]
+border-color=#5a5044
+
+[urgency=high]
+border-color=#ee5a24
+default-timeout=0

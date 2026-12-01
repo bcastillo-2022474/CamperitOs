@@ -3,14 +3,24 @@
 
 -- CAMPERITOS_MOD permite cambiar la tecla principal sin tocar el archivo (lo usa `just dev`).
 local mod      = os.getenv("CAMPERITOS_MOD") or "SUPER"
-local terminal = "kitty"
-local menu     = "fuzzel"
+
+-- Dónde viven las configs de waybar, kitty, etc. `just dev` apunta CAMPERITOS_CONFIG al repo para ver
+-- los cambios al instante; en un sistema instalado son los enlaces de ~/.config.
+local cfg = os.getenv("CAMPERITOS_CONFIG") or ((os.getenv("HOME") or "") .. "/.config")
+local function q(path) return "'" .. path .. "'" end
+
+local terminal = "kitty --config " .. q(cfg .. "/kitty/kitty.conf")
+local menu     = "fuzzel --config " .. q(cfg .. "/fuzzel/fuzzel.ini")
+
+-- Paleta CamperitOs (la misma del sitio): ink 17130f, cream f3ecdd, achiote ee5a24.
+local achiote, ink, muted = "rgba(ee5a24ff)", "rgba(17130fff)", "rgba(5a5044aa)"
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("mako")
+    hl.exec_cmd("swaybg -c 17130f")
+    hl.exec_cmd("waybar -c " .. q(cfg .. "/waybar/config.jsonc") .. " -s " .. q(cfg .. "/waybar/style.css"))
+    hl.exec_cmd("mako --config " .. q(cfg .. "/mako/config"))
     hl.exec_cmd("hypridle")
 end)
 
@@ -21,9 +31,26 @@ hl.config({
         touchpad     = { natural_scroll = true },
     },
     general = {
-        gaps_in     = 4,
-        gaps_out    = 8,
+        gaps_in     = 5,
+        gaps_out    = 10,
         border_size = 2,
+        col = {
+            active_border   = achiote,
+            inactive_border = muted,
+        },
+        layout = "dwindle",
+    },
+    decoration = {
+        rounding = 10,
+        active_opacity   = 1.0,
+        inactive_opacity = 0.96,
+        shadow = { enabled = true, range = 12, render_power = 3, color = 0xee000000 },
+        blur   = { enabled = true, size = 4, passes = 2, vibrancy = 0.17 },
+    },
+    animations = { enabled = true },
+    misc = {
+        force_default_wallpaper = 0,    -- sin fondos de la mascota de Hyprland
+        disable_hyprland_logo   = true,
     },
 })
 

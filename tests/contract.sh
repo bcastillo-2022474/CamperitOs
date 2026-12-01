@@ -45,10 +45,24 @@ hyprland_rejects_a_broken_config() { # prueba de la prueba: el verificador sí p
   ! hyprland_verifies "$bad"
 }
 
+# Si un paquete de tipografía cambia de nombre o desaparece, el escritorio caería en una fuente por defecto sin avisar.
+theme_fonts_are_installed() {
+  local font
+  for font in "Inter" "Nunito" "JetBrains Mono" "Font Awesome 6 Free"; do
+    fc-list : family | tr ',' '\n' | grep -qix "$font" || { echo "falta la fuente: $font" >&2; return 1; }
+  done
+}
+
+waybar_config_is_valid_json() { # JSONC: se quitan los comentarios de línea antes de parsear
+  python3 -c 'import json,re,sys; json.loads(re.sub(r"^\s*//.*$", "", open(sys.argv[1]).read(), flags=re.M))' "$ROOT/config/waybar/config.jsonc"
+}
+
 echo "Contratos:"
 contract "todo paquete de packages.txt queda instalado"      every_listed_package_is_installed
 contract "Hyprland está disponible en el PATH"               command -v Hyprland
 contract "Hyprland acepta config/hypr/hyprland.lua"          hyprland_accepts_our_config
+contract "las fuentes del tema están instaladas"             theme_fonts_are_installed
+contract "la config de waybar es JSON válido"                waybar_config_is_valid_json
 contract "CAMPERITOS_MOD cambia la tecla principal"          hyprland_honours_the_modifier_override
 contract "el verificador rechaza una config rota"            hyprland_rejects_a_broken_config
 

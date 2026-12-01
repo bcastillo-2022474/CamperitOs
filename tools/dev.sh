@@ -33,7 +33,7 @@ case "$mode" in
       echo "No tienes Hyprland instalado. Instálalo (ver docs), o usa \`just dev --container\` (solo requiere podman)." >&2
       exit 1
     }
-    CAMPERITOS_MOD="$mod" exec Hyprland -c "$ROOT/config/hypr/hyprland.lua"
+    CAMPERITOS_MOD="$mod" CAMPERITOS_CONFIG="$ROOT/config" exec Hyprland -c "$ROOT/config/hypr/hyprland.lua"
     ;;
   container)
     command -v podman >/dev/null || { echo "Falta podman. Corre \`just setup\`." >&2; exit 1; }
@@ -51,7 +51,7 @@ case "$mode" in
       -v "$ROOT:/src:ro" \
       --tmpfs "/tmp/home:mode=1777" \
       -e HOME=/tmp/home -e XDG_RUNTIME_DIR=/run/user/host -e WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
-      -e CAMPERITOS_MOD="$mod" \
+      -e CAMPERITOS_MOD="$mod" -e CAMPERITOS_CONFIG=/src/config \
       camperitos-test Hyprland -c /src/config/hypr/hyprland.lua
     ;;
 esac
