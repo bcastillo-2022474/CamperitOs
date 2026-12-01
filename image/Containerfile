@@ -13,6 +13,9 @@ RUN /tmp/setup/packages.sh \
 # Capa 1: la configuración. En /etc/skel, cada usuario nuevo la recibe en su ~/.config.
 COPY config/ /etc/skel/.config/
 
+# Archivos propios del sistema (image/files/ se copia a /): por ahora, cómo instalar (sistema de archivos raíz).
+COPY image/files/ /
+
 # Arranque gráfico con SDDM; Hyprland provee la sesión (/usr/share/wayland-sessions/hyprland.desktop).
 RUN systemctl enable sddm.service && systemctl set-default graphical.target
 

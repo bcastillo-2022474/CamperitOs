@@ -1,0 +1,3 @@
+# Opciones de instalación por defecto de CamperitOs (las lee `bootc install`, también desde un instalador).
+[install.filesystem.root]
+type = "xfs"

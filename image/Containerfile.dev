@@ -1,0 +1,8 @@
+# Capa SOLO para desarrollo: la imagen de producto no trae usuarios (los crea el instalador).
+# Añade un usuario `dev` (contraseña `dev`) con inicio de sesión automático, para ver la sesión en una VM.
+#   just image && podman build -t localhost/camperitos-dev -f image/Containerfile.dev .
+FROM localhost/camperitos
+# Sin directorio personal en la imagen (bootc no admite contenido en /var): tmpfiles lo crea al primer arranque, desde /etc/skel.
+RUN useradd -M -G wheel dev && echo 'dev:dev' | chpasswd
+RUN printf 'C /var/home/dev 0700 dev dev - /etc/skel\nZ /var/home/dev - dev dev -\n' > /usr/lib/tmpfiles.d/camperitos-dev-user.conf
+RUN mkdir -p /etc/sddm.conf.d && printf '[Autologin]\nUser=dev\nSession=hyprland\n' > /etc/sddm.conf.d/autologin.conf
