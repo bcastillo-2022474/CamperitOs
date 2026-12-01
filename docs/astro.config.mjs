@@ -47,6 +47,7 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: 'Proyecto', items: [{ autogenerate: { directory: 'proyecto' } }] },
+				{ label: 'Desarrollo', items: [{ autogenerate: { directory: 'desarrollo' } }] },
 				{ label: 'Comunidad', items: [{ autogenerate: { directory: 'comunidad' } }] },
 				{ label: 'Legal', items: [{ autogenerate: { directory: 'legal' } }] },
 			],
