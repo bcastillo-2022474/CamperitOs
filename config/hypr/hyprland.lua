@@ -36,7 +36,7 @@ hl.config({
         gaps_out    = 10,
         border_size = 2,
         col = {
-            active_border   = ink,
+            active_border   = achiote,
             inactive_border = soft_line,
         },
         layout = "dwindle",

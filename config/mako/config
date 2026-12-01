@@ -1,8 +1,8 @@
-# Notificaciones de CamperitOs, en claro. Paleta: blanco, ink #17130f, cream #f3ecdd, achiote #ee5a24.
+# Notificaciones de CamperitOs: oscuras, como los demás pop-ups. Paleta: ink #17130f, cream #f3ecdd, achiote #ee5a24.
 font=Inter 11
-background-color=#ffffff
-text-color=#17130f
-border-color=#17130f
+background-color=#17130f
+text-color=#f3ecdd
+border-color=#ee5a24
 border-size=2
 border-radius=12
 padding=12
@@ -11,7 +11,7 @@ width=360
 default-timeout=6000
 
 [urgency=low]
-border-color=#d9d0bc
+border-color=#5a5044
 
 [urgency=high]
 border-color=#ee5a24
