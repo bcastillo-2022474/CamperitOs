@@ -1,4 +1,4 @@
-/* Paleta CamperitOs (la misma del sitio): ink #17130f, cream #f3ecdd, achiote #ee5a24. */
+/* Paleta CamperitOs, en claro (la del sitio): blanco, ink #17130f, cream #f3ecdd, achiote #ee5a24. */
 * {
   font-family: "Inter", "Font Awesome 6 Free", sans-serif;
   font-size: 13px;
@@ -8,36 +8,40 @@
 }
 
 window#waybar {
-  background: rgba(23, 19, 15, 0.92);
-  color: #f3ecdd;
-  border-bottom: 2px solid #ee5a24;
+  background: #ffffff;
+  color: #17130f;
+  border-bottom: 2px solid #17130f;
 }
 
+/* Espacios de trabajo como los botones del sitio: píldora con contorno. */
+#workspaces { padding: 0 6px; }
 #workspaces button {
+  margin: 4px 2px;
   padding: 0 10px;
-  color: #a39a88;
-  background: transparent;
+  color: #17130f;
+  background: #ffffff;
+  border: 2px solid #17130f;
+  border-radius: 999px;
+  font-family: "Nunito", "Inter", sans-serif;
+  font-weight: 700;
 }
 #workspaces button:hover {
-  background: #2e261e;
-  color: #f3ecdd;
+  background: #f3ecdd;
 }
 #workspaces button.active {
-  color: #17130f;
   background: #ee5a24;
-  font-family: "Nunito", "Inter", sans-serif;
-  font-weight: 800;
+  color: #17130f;
 }
 
 #clock, #pulseaudio, #network, #battery, #tray {
   padding: 0 12px;
-  color: #f3ecdd;
+  color: #17130f;
 }
 #clock {
   font-family: "Nunito", "Inter", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 14px;
 }
-#battery.warning { color: #f0b429; }
-#battery.critical { color: #ee5a24; }
-#network.disconnected { color: #a39a88; }
+#battery.warning { color: #a86b00; }
+#battery.critical { color: #ee5a24; font-weight: 700; }
+#network.disconnected { color: #5a5044; }

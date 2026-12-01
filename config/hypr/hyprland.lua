@@ -12,14 +12,14 @@ local function q(path) return "'" .. path .. "'" end
 local terminal = "kitty --config " .. q(cfg .. "/kitty/kitty.conf")
 local menu     = "fuzzel --config " .. q(cfg .. "/fuzzel/fuzzel.ini")
 
--- Paleta CamperitOs (la misma del sitio): ink 17130f, cream f3ecdd, achiote ee5a24.
-local achiote, ink, muted = "rgba(ee5a24ff)", "rgba(17130fff)", "rgba(5a5044aa)"
+-- Paleta CamperitOs (la misma del sitio, en claro): blanco, ink 17130f, cream f3ecdd, achiote ee5a24.
+local achiote, ink, soft_line = "rgba(ee5a24ff)", "rgba(17130fff)", "rgba(d9d0bcff)"
 
 -- CAMPERITOS_SCALE lo usa `just dev --scale`: la ventana anidada hereda la escala de tu pantalla ("auto").
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = os.getenv("CAMPERITOS_SCALE") or "auto" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("swaybg -c 17130f")
+    hl.exec_cmd("swaybg -i " .. q(cfg .. "/hypr/wallpaper.png") .. " -m fill -c ffffff")
     hl.exec_cmd("waybar -c " .. q(cfg .. "/waybar/config.jsonc") .. " -s " .. q(cfg .. "/waybar/style.css"))
     hl.exec_cmd("mako --config " .. q(cfg .. "/mako/config"))
     hl.exec_cmd("hypridle")
@@ -36,17 +36,18 @@ hl.config({
         gaps_out    = 10,
         border_size = 2,
         col = {
-            active_border   = achiote,
-            inactive_border = muted,
+            active_border   = ink,
+            inactive_border = soft_line,
         },
         layout = "dwindle",
     },
     decoration = {
-        rounding = 10,
+        rounding = 12,
         active_opacity   = 1.0,
-        inactive_opacity = 0.96,
-        shadow = { enabled = true, range = 12, render_power = 3, color = 0xee000000 },
-        blur   = { enabled = true, size = 4, passes = 2, vibrancy = 0.17 },
+        inactive_opacity = 1.0,
+        -- Sombra dura desplazada, como los botones del sitio.
+        shadow = { enabled = true, range = 1, render_power = 4, offset = "5 5", color = 0xff17130f },
+        blur   = { enabled = false },
     },
     animations = { enabled = true },
     misc = {
