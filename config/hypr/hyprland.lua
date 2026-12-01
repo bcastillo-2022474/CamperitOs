@@ -15,7 +15,8 @@ local menu     = "fuzzel --config " .. q(cfg .. "/fuzzel/fuzzel.ini")
 -- Paleta CamperitOs (la misma del sitio): ink 17130f, cream f3ecdd, achiote ee5a24.
 local achiote, ink, muted = "rgba(ee5a24ff)", "rgba(17130fff)", "rgba(5a5044aa)"
 
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- CAMPERITOS_SCALE lo usa `just dev --scale`: la ventana anidada hereda la escala de tu pantalla ("auto").
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = os.getenv("CAMPERITOS_SCALE") or "auto" })
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("swaybg -c 17130f")

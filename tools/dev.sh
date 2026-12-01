@@ -5,20 +5,25 @@
 #   just dev                 usa tu Hyprland instalado (lo recomendado: el más rápido y el más real)
 #   just dev --container     usa el contenedor: mismas versiones en cualquier distro, solo requiere podman
 #   just dev --mod ALT       tecla principal (por defecto SUPER = Cmd en teclado de Mac)
+#   just dev --scale 1       escala de la ventana (por defecto la de tu pantalla; con 2 todo se ve grande si la ventana es chica)
 #   just dev --verbose       muestra toda la salida de Hyprland (por defecto va a un log y solo se ve si falla)
+# Nota: la ventana anidada es una ventana más de tu escritorio y hereda su escala (2 en pantallas HiDPI),
+# así que en una ventana pequeña todo se ve "agrandado". Maximízala para ver el tamaño real de la interfaz.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mode=native
 mod=SUPER
 verbose=0
+scale=auto
 log="${TMPDIR:-/tmp}/camperitos-dev.log"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --container) mode=container ;;
     --verbose) verbose=1 ;;
+    --scale) scale="${2:?--scale necesita un valor (p. ej. 1)}"; shift ;;
     --mod) mod="${2:?--mod necesita un valor (p. ej. ALT)}"; shift ;;
-    -h|--help) sed -n '2,8p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Opción desconocida: $1 (usa --help)" >&2; exit 2 ;;
   esac
   shift
@@ -50,7 +55,7 @@ case "$mode" in
       echo "No tienes Hyprland instalado. Instálalo (ver docs), o usa \`just dev --container\` (solo requiere podman)." >&2
       exit 1
     }
-    run env CAMPERITOS_MOD="$mod" CAMPERITOS_CONFIG="$ROOT/config" Hyprland -c "$ROOT/config/hypr/hyprland.lua"
+    run env CAMPERITOS_MOD="$mod" CAMPERITOS_SCALE="$scale" CAMPERITOS_CONFIG="$ROOT/config" Hyprland -c "$ROOT/config/hypr/hyprland.lua"
     ;;
   container)
     command -v podman >/dev/null || { echo "Falta podman. Corre \`just setup\`." >&2; exit 1; }
@@ -68,7 +73,7 @@ case "$mode" in
       -v "$ROOT:/src:ro" \
       --tmpfs "/tmp/home:mode=1777" \
       -e HOME=/tmp/home -e XDG_RUNTIME_DIR=/run/user/host -e WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
-      -e CAMPERITOS_MOD="$mod" -e CAMPERITOS_CONFIG=/src/config \
+      -e CAMPERITOS_MOD="$mod" -e CAMPERITOS_SCALE="$scale" -e CAMPERITOS_CONFIG=/src/config \
       camperitos-test Hyprland -c /src/config/hypr/hyprland.lua
     ;;
 esac
