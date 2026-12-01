@@ -10,7 +10,9 @@ SUDO=""; [[ $EUID -eq 0 ]] || SUDO="sudo"
 # Más adelante lo reemplazamos por un fork propio.
 COPR="${CAMPERITOS_COPR:-nikromen/hyprland}"
 
-$SUDO dnf -y install dnf-plugins-core
+# El plugin de COPR se pide por la capacidad que provee, no por el nombre del paquete: así funciona con dnf5
+# (Fedora 41+) y con dnf4. No basta con `dnf-plugins-core`: en imágenes bootc (sin dependencias débiles) no lo trae.
+$SUDO dnf -y install 'dnf5-command(copr)' || $SUDO dnf -y install 'dnf-command(copr)'
 $SUDO dnf -y copr enable "$COPR"
 
 mapfile -t PKGS < <(grep -vE '^\s*(#|$)' "$ROOT/setup/packages.txt")
